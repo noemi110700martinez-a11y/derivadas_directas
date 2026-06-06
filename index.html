@@ -1,0 +1,167 @@
+nicely:
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Derivadas</title>
+    <!-- Librería para cálculos matemáticos -->
+    <script src="https://unpkg.com/mathjs@11/lib/browser/math.js"></script>
+    <!-- Librería para mostrar fórmulas matemáticas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async 
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #1f618d;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #eaf2f8;
+            border-radius: 6px;
+            display: none;
+        }
+        .result h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .error {
+            color: #c0392b;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Derivadas</h1>
+
+        <div class="input-group">
+            <label for="funcion">Función (en términos de x):</label>
+            <input type="text" id="funcion" placeholder="Ej: x^2 + 3*x + sin(x)" value="x^2">
+        </div>
+
+        <div class="input-group">
+            <label for="variable">Variable de derivación:</label>
+            <input type="text" id="variable" placeholder="x" value="x">
+        </div>
+
+        <button onclick="calcularDerivada()">Calcular Derivada</button>
+
+        <div class="error" id="error"></div>
+
+        <div class="result" id="resultado">
+            <h3>Resultado:</h3>
+            <p id="funcionOriginal"></p>
+            <p id="derivadaResultado"></p>
+        </div>
+    </div>
+
+    <script>
+        function calcularDerivada() {
+            const funcionInput = document.getElementById('funcion').value.trim();
+            const variableInput = document.getElementById('variable').value.trim() || 'x';
+            const errorDiv = document.getElementById('error');
+            const resultadoDiv = document.getElementById('resultado');
+            const funcionOriginal = document.getElementById('funcionOriginal');
+            const derivadaResultado = document.getElementById('derivadaResultado');
+
+            // Ocultar mensajes anteriores
+            errorDiv.style.display = 'none';
+            resultadoDiv.style.display = 'none';
+
+            try {
+                // Calcular derivada con Math.js
+                const derivada = math.derivative(funcionInput, variableInput);
+                
+                // Mostrar en formato matemático
+                funcionOriginal.innerHTML = `Función: \\( f(${variableInput}) = ${math.parse(funcionInput).toTex()} \\)`;
+                derivadaResultado.innerHTML = `Derivada: \\( f'(${variableInput}) = ${derivada.toTex()} \\)`;
+
+                // Renderizar fórmulas con MathJax
+                MathJax.typesetPromise();
+
+                // Mostrar resultado
+                resultadoDiv.style.display = 'block';
+
+            } catch (err) {
+                // Mostrar error si la función es inválida
+                errorDiv.textContent = `Error: ${err.message}`;
+                errorDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+◦ x^3 - 2x
+
+◦ sin(x) * cos(x)
+
+◦ e^x + ln(x)
+
+◦ sqrt(x)
+
+4. Haz clic en Calcular Derivada y verás el resultado matemático bien formateado.
